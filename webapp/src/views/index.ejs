@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="/style/styles.css">
+	<link rel="icon" href="/pictures/favicon.png" type="image/png">
+	<title><%= title %></title>
+</head>
+
+<body>
+
+	<div id="accountPopup" class="account-popup">
+
+		<button class="close-popup" onclick="closeAccountPopup()">
+			×
+		</button>
+
+		<h2>Mon compte 👋</h2>
+
+		<% if (username) { %>
+			<p>Connecté en tant que <%= username %></p>
+			<div class="theme-toggle" onclick="toggleTheme()">
+				<div class="theme-toggle-circle" id="themeToggleCircle"></div>
+			</div>
+			<a href="/logout">Se déconnecter</a>
+
+		<% } else { %>
+			<p>Que souhaitez-vous faire ?</p>
+			<div class="theme-toggle" onclick="toggleTheme()">
+				<div class="theme-toggle-circle" id="themeToggleCircle"></div>
+			</div>
+			<a href="/login">Se connecter</a>
+			<a href="/signup">Créer un compte</a>
+		<% } %>
+
+	</div>
+
+	<script>
+		function openAccountPopup(event) {
+			event.preventDefault();
+
+			document
+				.getElementById("accountPopup")
+				.classList.add("show");
+		}
+
+		function closeAccountPopup() {
+			document
+				.getElementById("accountPopup")
+				.classList.remove("show");
+		}
+
+		function toggleTheme() {
+			const isDark = document.body.getAttribute("data-theme") === "dark";
+			const newTheme = isDark ? "light" : "dark";
+
+			document.body.setAttribute("data-theme", newTheme);
+			localStorage.setItem("theme", newTheme);
+		}
+
+		function applyStoredTheme() {
+			const storedTheme = localStorage.getItem("theme");
+			if (storedTheme) {
+				document.body.setAttribute("data-theme", storedTheme);
+			}
+		}
+		applyStoredTheme();
+	</script>
+
+	<header>
+		<nav>
+			<div>
+				<img src="/pictures/logo-white.png" alt="Logo" class="logo-img nav-links">
+				<span class="brand-name">LUMENOR</span>
+			</div>
+			<ul class="nav-links">
+				<li>Étagères</li>
+				<li>LED</li>
+				<li>Lampes</li>
+				<li>Meubles</li>
+				<li>Décorations</li>
+			</ul>
+			<div class="account-buttons">
+
+				<a href="/login" class="nav-links">
+					<button class="signup-image">Login</button>
+				</a>
+
+				<a href="/signup" class="nav-links">
+					<button class="signup-image">Signup</button>
+				</a>
+
+				<a href="#" class="nav-links" onclick="openAccountPopup(event)">
+					<img src="/pictures/account.jpg" alt="Account" class="account-img">
+				</a>
+
+			</div>
+		</nav>
+
+	</header>
+	<main>
+		<section class="slider">
+			<img src="/pictures/salon16:7.png" alt="Salon">
+
+			<% messages.forEach((message) => { %>
+				<h1 class="slider-text">
+					<%= message %>
+				</h1>
+			<% }); %>
+		</section>
+		<section class="collection">
+			<h2 class="collection-title">Notre façon d'aménager l'intérieur</h2>
+			<div class="cards">
+				<div class="card">
+					<img src="/pictures/étagère.jpg" alt="">
+					<h3>Étagères</h3>
+				</div>
+
+				<div class="card">
+					<img src="/pictures/led.png" alt="">
+					<h3>LED</h3>
+				</div>
+
+				<div class="card">
+					<img src="/pictures/lampe.jpg" alt="">
+					<h3>Lampes</h3>
+				</div>
+
+				<div class="card">
+					<img src="/pictures/meuble.jpg" alt="">
+					<h3>Meubles</h3>
+				</div>
+				<div class="card">
+					<img src="/pictures/decoration.jpg" alt="">
+					<h3>Décorations</h3>
+				</div>
+			</div>
+		</section>
+	</main>	
+</body>
+</html>
