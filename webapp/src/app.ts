@@ -3,7 +3,7 @@ import session from 'express-session';
 import { mainRouter } from './routes/main.routes.js';
 import { userRouter } from './routes/user.routes.js';
 import type { IUser } from './models/user.model.js';
-import mongoose from 'mongoose';
+import {productRouter} from "./routes/product.routes.js";
 
 
 declare module "express-session" {
@@ -30,6 +30,7 @@ export namespace App {
 
         app.use(mainRouter);
         app.use(userRouter);
+        app.use(productRouter);
 
         app.use((req: Request, res: Response) => {
             res.status(404).send('Page not found');
@@ -38,14 +39,13 @@ export namespace App {
 
 
     export const start = async () => {
-        try {
+        /*try {
             await mongoose.connect('mongodb://admin:test@mongodb:27017/admin', {
                 connectTimeoutMS: 3000,
             })
         } catch {
             console.error("Failed to connect to the database");
-            return;
-        }
+        }*/
         app.listen(3000, () => {
             console.log('Server is running on http://localhost:3000');
         });

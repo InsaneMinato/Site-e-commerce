@@ -67,6 +67,6 @@ userRouter.route("/signup")
 
     res.redirect("/login");
   });
-  userRouter.get("/account", (req, res) => {
+userRouter.get("/account", (req, res) => {
     res.render("account");
 });

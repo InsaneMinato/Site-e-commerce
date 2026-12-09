@@ -1,4 +1,4 @@
 import { App } from "./app.js";
 
 App.init();
-App.start();
+await App.start().catch(console.error);
