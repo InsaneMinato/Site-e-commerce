@@ -1,19 +1,19 @@
 services:
-  webapp:
-    build:
-      context: ./webapp
-      dockerfile: Dockerfile
-    container_name: webapp
-    restart: unless-stopped
-    depends_on:
-      - mongodb
-    networks:
-      - app-network
-    ports:
-      - "3000:3000"
-    volumes:
-      - ./webapp/src:/app/src
-      - ./webapp/tsconfig.json:/app/tsconfig.json
+#  webapp:
+#    build:
+#      context: ./webapp
+#      dockerfile: Dockerfile
+#    container_name: webapp
+#    restart: unless-stopped
+#    depends_on:
+#      - mongodb
+#    networks:
+#      - app-network
+#    ports:
+#      - "3000:3000"
+#    volumes:
+#      - ./webapp/src:/app/src
+#      - ./webapp/tsconfig.json:/app/tsconfig.json
   mongodb:
     build:
       context: ./mongodb
